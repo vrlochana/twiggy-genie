@@ -3,7 +3,9 @@ import express from "express";
 import helmet from "helmet";
 import cors from "cors";
 import mongoose from "mongoose";
+import { ZodError } from "zod";
 import Restaurant from "./models/Restaurant.js";
+import authRoutes from "./routes/auth.js";
 
 const app = express();
 app.use(helmet());
@@ -13,9 +15,24 @@ app.use(express.json());
 // Used by uptime checks. Does not touch the database.
 app.get("/health", (req, res) => res.json({ status: "ok" }));
 
-// Temporary check that the database works. Replaced tomorrow.
+app.use("/api", authRoutes);
+
+// Temporary check that the database works. Replaced in the next step.
 app.get("/api/restaurants", async (req, res) => {
     res.json(await Restaurant.find().limit(5));
+});
+
+// Error handler. Must stay after all routes.
+app.use((err, req, res, next) => {
+    if (err instanceof ZodError) {
+        return res.status(400).json({
+            error: "Invalid input",
+            details: err.issues.map((i) => ({ path: i.path.join("."), message: i.message })),
+        });
+    }
+    if (err?.code === 11000) return res.status(409).json({ error: "Already exists" });
+    console.error(err);
+    res.status(500).json({ error: "Server error" });
 });
 
 const port = process.env.PORT || 4000;
