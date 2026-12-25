@@ -91,12 +91,21 @@ export async function addItem(user, { dishId, qty, mode }) {
         if (!check.ok) {
             throw new HttpError(422, `Cannot add "${dish.name}": ${check.reason}`, "BLOCKED_BY_PROFILE");
         }
+        // if (cart.items.length > 0 && cart.restaurantId !== dish.restaurantId) {
+        //     throw new HttpError(
+        //         409, "Your cart has items from another restaurant. Clear it first.", "DIFFERENT_RESTAURANT",
+        //     );
+        // }
         if (cart.items.length > 0 && cart.restaurantId !== dish.restaurantId) {
-            throw new HttpError(
-                409, "Your cart has items from another restaurant. Clear it first.", "DIFFERENT_RESTAURANT",
-            );
+            if (!replaceCart) {
+                throw new HttpError(
+                    409,
+                    "Your cart has items from another restaurant. Ask the user whether to replace it, then call again with replaceCart true.",
+                    "DIFFERENT_RESTAURANT",
+                );
+            }
+            cart.items = []; // the user agreed to start a new cart
         }
-
         const newQty = mode === "set" ? qty : (existing?.qty ?? 0) + qty;
         if (newQty > MAX_QTY_PER_DISH) {
             throw new HttpError(422, `At most ${MAX_QTY_PER_DISH} of one dish`, "TOO_MANY");

@@ -9,6 +9,7 @@ const addBody = z.object({
     dishId: z.string().trim().regex(/^D\d{4}$/, "dishId looks like D0001"),
     qty: z.number().int().min(0).max(20).default(1),
     mode: z.enum(["add", "set"]).default("add"),
+    replaceCart: z.boolean().default(false),
 }).refine((b) => b.mode === "set" || b.qty >= 1, {
     message: "qty must be at least 1 when adding", path: ["qty"],
 });
