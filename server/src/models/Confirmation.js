@@ -6,6 +6,8 @@ const schema = new mongoose.Schema({
     restaurantId: String,
     items: [{ dishId: String, name: String, price: Number, qty: Number }],
     total: Number,
+    etaMinutes: Number,
+    highValueAcknowledged: Boolean,
     expiresAt: Date,
     usedAt: Date, // set once, so an id can't be reused
 }, { timestamps: true });
