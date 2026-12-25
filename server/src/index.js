@@ -10,6 +10,7 @@ import menuRoutes from "./routes/menu.js";
 import cartRoutes from "./routes/cart.js";
 import { HttpError } from "./lib/errors.js";
 import orderRoutes from "./routes/orders.js";
+import mcpRoutes from "./routes/mcp.js";
 
 const app = express();
 app.use(helmet());
@@ -29,6 +30,7 @@ app.use("/api", restaurantRoutes);
 app.use("/api", menuRoutes);
 app.use("/api", cartRoutes);
 app.use("/api", orderRoutes);
+app.use(mcpRoutes);
 
 // Error handler. Must stay after all routes.
 app.use((err, req, res, next) => {
