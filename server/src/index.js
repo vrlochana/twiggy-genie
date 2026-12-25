@@ -6,6 +6,9 @@ import mongoose from "mongoose";
 import { ZodError } from "zod";
 import restaurantRoutes from "./routes/restaurants.js";
 import authRoutes from "./routes/auth.js";
+import menuRoutes from "./routes/menu.js";
+import cartRoutes from "./routes/cart.js";
+import { HttpError } from "./lib/errors.js";
 
 const app = express();
 app.use(helmet());
@@ -22,9 +25,14 @@ app.use("/api", authRoutes);
 //     res.json(await Restaurant.find().limit(5));
 // });
 app.use("/api", restaurantRoutes);
+app.use("/api", menuRoutes);
+app.use("/api", cartRoutes);
 
 // Error handler. Must stay after all routes.
 app.use((err, req, res, next) => {
+    if (err instanceof HttpError) {
+        return res.status(err.status).json({ error: err.message, code: err.code });
+    }
     if (err instanceof ZodError) {
         return res.status(400).json({
             error: "Invalid input",
