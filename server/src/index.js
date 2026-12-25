@@ -4,7 +4,7 @@ import helmet from "helmet";
 import cors from "cors";
 import mongoose from "mongoose";
 import { ZodError } from "zod";
-import Restaurant from "./models/Restaurant.js";
+import restaurantRoutes from "./routes/restaurants.js";
 import authRoutes from "./routes/auth.js";
 
 const app = express();
@@ -17,10 +17,11 @@ app.get("/health", (req, res) => res.json({ status: "ok" }));
 
 app.use("/api", authRoutes);
 
-// Temporary check that the database works. Replaced in the next step.
-app.get("/api/restaurants", async (req, res) => {
-    res.json(await Restaurant.find().limit(5));
-});
+// // Temporary check that the database works. Replaced in the next step.
+// app.get("/api/restaurants", async (req, res) => {
+//     res.json(await Restaurant.find().limit(5));
+// });
+app.use("/api", restaurantRoutes);
 
 // Error handler. Must stay after all routes.
 app.use((err, req, res, next) => {
