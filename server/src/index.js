@@ -11,6 +11,10 @@ import cartRoutes from "./routes/cart.js";
 import { HttpError } from "./lib/errors.js";
 import orderRoutes from "./routes/orders.js";
 import mcpRoutes from "./routes/mcp.js";
+import chatRoutes from "./routes/chat.js";
+
+process.on("unhandledRejection", (err) => console.error("Unhandled rejection:", err));
+process.on("uncaughtException", (err) => console.error("Uncaught exception:", err));
 
 const app = express();
 app.use(helmet());
@@ -31,6 +35,7 @@ app.use("/api", menuRoutes);
 app.use("/api", cartRoutes);
 app.use("/api", orderRoutes);
 app.use(mcpRoutes);
+app.use("/api", chatRoutes);
 
 // Error handler. Must stay after all routes.
 app.use((err, req, res, next) => {
