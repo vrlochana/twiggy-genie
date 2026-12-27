@@ -9,7 +9,11 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
-    "seed": "node scripts/seed.js"
+    "seed": "node scripts/seed.js",
+    "test": "node --test test",
+    "eval": "node scripts/eval.js",
+    "attacks": "node evals/attacks.js",
+    "eval": "node evals/run.js"
   },
   "keywords": [],
   "author": "",

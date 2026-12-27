@@ -3,12 +3,18 @@ import { z } from "zod";
 import { requireAuth } from "../lib/auth.js";
 import { HttpError } from "../lib/errors.js";
 import { resetConversation, runTurn } from "../services/agent.js";
+import { rateLimit } from "../lib/rateLimit.js";
 
 const router = Router();
 const body = z.object({ message: z.string().trim().min(1).max(1000) });
+const chatLimit = rateLimit({
+    windowMs: 60_000,
+    max: 20,
+    keyFn: (req) => `chat:${req.user?._id || req.ip}`,
+});
 
 // JSON reply by default. With ?stream=1 (or Accept: text/event-stream) progress is streamed as events.
-router.post("/chat", requireAuth, async (req, res) => {
+router.post("/chat", requireAuth, chatLimit, async (req, res) => {
     const { message } = body.parse(req.body ?? {});
     const wantsStream =
         req.query.stream === "1" || (req.headers.accept || "").includes("text/event-stream");

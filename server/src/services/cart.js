@@ -44,6 +44,8 @@ export async function getCartView(user) {
         maxPrep = Math.max(maxPrep, dish.prepMinutes);
         items.push({
             dishId: dish._id, name: dish.name, qty: line.qty, price: dish.price, lineTotal,
+            vegType: dish.vegType, jainFriendly: dish.jainFriendly, allergens: dish.allergens,
+            spiceLevel: dish.spiceLevel,
             allowed: check.ok, blockedReason: check.ok ? undefined : check.reason,
         });
     }
@@ -72,7 +74,7 @@ export async function getCartView(user) {
 }
 
 // mode "add" adds qty to what is there. mode "set" sets the exact quantity (0 removes).
-export async function addItem(user, { dishId, qty, mode }) {
+export async function addItem(user, { dishId, qty, mode, replaceCart = false }) {
     let cart = await Cart.findOne({ userId: user._id });
     if (!cart) cart = new Cart({ userId: user._id, items: [] });
     const existing = cart.items.find((i) => i.dishId === dishId);

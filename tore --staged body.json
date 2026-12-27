@@ -1,0 +1,26 @@
+ ARCHITECTURE.md                        | 114 [32m+++++[m[31m--[m
+ README.md                              | 129 [32m++++++[m[31m--[m
+ body.json                              |   1 [32m+[m
+ client/src/App.css                     | 184 [31m-----------[m
+ client/src/App.jsx                     | 562 [32m+++++++++++++++++++++++++[m[31m-------[m
+ client/src/index.css                   | 171 [32m++++[m[31m------[m
+ client/vite.config.js                  |   2 [32m+[m
+ data/intents.json                      | 572 [32m+++++++++++++++++++++++++++++++++[m
+ server/evals/ATTACK-TESTS.md           |  44 [32m+++[m
+ server/evals/attacks.js                | 279 [32m++++++++++++++++[m
+ server/evals/checks.js                 | 115 [32m+++++++[m
+ server/evals/results/gpt-oss-120b.json | 396 [32m+++++++++++++++++++++++[m
+ server/evals/results/unlabelled.json   | 303 [32m+++++++++++++++++[m
+ server/evals/run.js                    | 208 [32m++++++++++++[m
+ server/package.json                    |   8 [32m+[m[31m-[m
+ server/src/index.js                    |  35 [32m+[m[31m-[m
+ server/src/lib/geo.js                  |   2 [32m+[m[31m-[m
+ server/src/lib/rateLimit.js            |  22 [32m++[m
+ server/src/routes/auth.js              |  10 [32m+[m[31m-[m
+ server/src/routes/chat.js              |   8 [32m+[m[31m-[m
+ server/src/routes/mcp.js               |   2 [32m+[m
+ server/src/routes/orders.js            |  39 [32m+++[m
+ server/src/services/agent.js           |  14 [32m+[m[31m-[m
+ server/src/services/cart.js            |   4 [32m+[m[31m-[m
+ server/src/services/preferences.js     |  36 [32m+++[m
+ 25 files changed, 2782 insertions(+), 478 deletions(-)

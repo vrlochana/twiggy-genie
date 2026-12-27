@@ -3,8 +3,14 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import User from "../models/User.js";
 import { signToken, requireAuth } from "../lib/auth.js";
+import { rateLimit } from "../lib/rateLimit.js";
 
 const router = Router();
+const authLimit = rateLimit({
+    windowMs: 60_000,
+    max: 10,
+    keyFn: (req) => `auth:${req.ip}`,
+});
 const DIETS = ["veg", "jain", "eggetarian", "nonveg"];
 const allergenList = z.array(z.string().trim().toLowerCase().min(1)).max(20);
 
@@ -27,7 +33,7 @@ const publicUser = (u) => ({
     diet: u.diet, allergens: u.allergens, budget: u.budget,
 });
 
-router.post("/auth/signup", async (req, res) => {
+router.post("/auth/signup", authLimit, async (req, res) => {
     const { email, password, ...profile } = z.object({
         email: z.string().trim().toLowerCase().email(),
         password: z.string().min(8).max(100),
@@ -42,7 +48,7 @@ router.post("/auth/signup", async (req, res) => {
     res.status(201).json({ token: signToken(user._id), user: publicUser(user) });
 });
 
-router.post("/auth/login", async (req, res) => {
+router.post("/auth/login", authLimit, async (req, res) => {
     const { email, password } = z.object({
         email: z.string().trim().toLowerCase(),
         password: z.string().min(1),

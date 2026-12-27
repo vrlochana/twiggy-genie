@@ -12,12 +12,23 @@ import { HttpError } from "./lib/errors.js";
 import orderRoutes from "./routes/orders.js";
 import mcpRoutes from "./routes/mcp.js";
 import chatRoutes from "./routes/chat.js";
+import path from "node:path";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
 
 process.on("unhandledRejection", (err) => console.error("Unhandled rejection:", err));
 process.on("uncaughtException", (err) => console.error("Uncaught exception:", err));
 
 const app = express();
-app.use(helmet());
+app.set("trust proxy", 1);
+app.use(helmet({
+    contentSecurityPolicy: {
+        directives: {
+            ...helmet.contentSecurityPolicy.getDefaultDirectives(),
+            "upgrade-insecure-requests": null,
+        },
+    },
+}));
 app.use(cors());
 app.use(express.json());
 
@@ -35,6 +46,28 @@ app.use("/api", menuRoutes);
 app.use("/api", cartRoutes);
 app.use("/api", orderRoutes);
 app.use(mcpRoutes);
+// Serve the built web app (client is built into server/public).
+// const publicDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "../public");
+// if (fs.existsSync(publicDir)) {
+//     app.use(express.static(publicDir));
+//     app.use((req, res, next) => {
+//         if (req.method !== "GET" || req.path.startsWith("/api") || req.path === "/mcp" || req.path === "/health") {
+//             return next();
+//         }
+//         res.sendFile(path.join(publicDir, "index.html"));
+//     });
+// }
+// Serve the built web app (client is built into server/public).
+const publicDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "../public");
+if (fs.existsSync(publicDir)) {
+    app.use(express.static(publicDir));
+    app.use((req, res, next) => {
+        if (req.method !== "GET" || req.path.startsWith("/api") || req.path === "/mcp" || req.path === "/health") {
+            return next();
+        }
+        res.sendFile(path.join(publicDir, "index.html"));
+    });
+}
 app.use("/api", chatRoutes);
 
 // Error handler. Must stay after all routes.

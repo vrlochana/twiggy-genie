@@ -38,6 +38,8 @@ const run = (fn) => async (args) => {
 // ---------- output shapes ----------
 const lineItem = z.object({
     dishId: z.string(), name: z.string(), qty: z.number(), price: z.number(), lineTotal: z.number(),
+    vegType: z.string().optional(), jainFriendly: z.boolean().optional(),
+    allergens: z.array(z.string()).optional(), spiceLevel: z.number().optional(),
     allowed: z.boolean().optional(), blockedReason: z.string().optional(),
 });
 const restaurantRef = z.object({

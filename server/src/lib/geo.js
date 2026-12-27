@@ -6,7 +6,7 @@ const CITY_CENTERS = {
     chennai: { lat: 13.0827, lng: 80.2707 },
     pune: { lat: 18.5204, lng: 73.8567 },
 };
-const SPEED_KMH = 25; // assumed average delivery speed
+const SPEED_KMH = 20; // assumed average delivery speed
 
 export function distanceKm(a, b) {
     const rad = (d) => (d * Math.PI) / 180;
