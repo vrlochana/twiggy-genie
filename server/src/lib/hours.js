@@ -15,8 +15,8 @@ function nowMinutesIST(date) {
 // Closed if the flag says so, or the time is outside opening hours.
 // Handles hours that cross midnight, like 18:00-02:00.
 export function isOpenNow(restaurant, date = new Date()) {
-    if (!restaurant.isOpen) return false;
-    const [open, close] = String(restaurant.openHours).split("-");
+    if (!restaurant?.isOpen) return false;
+    const [open, close] = String(restaurant.openHours || "").split("-");
     if (!open || !close) return false; // bad data counts as closed
     const now = nowMinutesIST(date);
     const o = toMin(open);
