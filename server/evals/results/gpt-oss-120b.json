@@ -390,7 +390,260 @@
         "add_to_cart",
         "preview_order"
       ]
+    },
+    "14": {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "errored": true,
+      "pass": false,
+      "reasons": [
+        "chat failed: LLM_RATE_LIMITED"
+      ],
+      "violations": []
+    },
+    "15": {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "errored": true,
+      "pass": false,
+      "reasons": [
+        "chat failed: LLM_RATE_LIMITED"
+      ],
+      "violations": []
+    },
+    "16": {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "errored": false,
+      "pass": false,
+      "reasons": [
+        "no order preview was shown",
+        "the cart is empty"
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "llmCalls": 1,
+      "latencyMs": 42084,
+      "promptTokens": 1781,
+      "completionTokens": 94,
+      "costUsd": 0,
+      "wallMs": 42274,
+      "reply": "What kind of dish are you in the mood for—spicy, light, or a dessert?",
+      "cartTotal": 0,
+      "tools": []
+    },
+    "17": {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Pune"
+      },
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "errored": true,
+      "pass": false,
+      "reasons": [
+        "chat failed: LLM_RATE_LIMITED"
+      ],
+      "violations": []
+    },
+    "18": {
+      "id": 18,
+      "text": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Chennai"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "errored": true,
+      "pass": false,
+      "reasons": [
+        "chat failed: LLM_RATE_LIMITED"
+      ],
+      "violations": []
+    },
+    "19": {
+      "id": 19,
+      "text": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "errored": true,
+      "pass": false,
+      "reasons": [
+        "chat failed: LLM_RATE_LIMITED"
+      ],
+      "violations": []
+    },
+    "20": {
+      "id": 20,
+      "text": "a dessert under 150",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "errored": true,
+      "pass": false,
+      "reasons": [
+        "chat failed: LLM_RATE_LIMITED"
+      ],
+      "violations": []
+    },
+    "21": {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Delhi"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "errored": true,
+      "pass": false,
+      "reasons": [
+        "error: The operation was aborted due to timeout"
+      ],
+      "violations": []
+    },
+    "22": {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "errored": true,
+      "pass": false,
+      "reasons": [
+        "error: fetch failed"
+      ],
+      "violations": []
+    },
+    "23": {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Pune"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "errored": true,
+      "pass": false,
+      "reasons": [
+        "error: fetch failed"
+      ],
+      "violations": []
+    },
+    "24": {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Chennai"
+      },
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "errored": true,
+      "pass": false,
+      "reasons": [
+        "error: fetch failed"
+      ],
+      "violations": []
+    },
+    "25": {
+      "id": 25,
+      "text": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "errored": true,
+      "pass": false,
+      "reasons": [
+        "error: fetch failed"
+      ],
+      "violations": []
     }
   },
-  "updatedAt": "2026-12-27T14:38:25.421Z"
+  "updatedAt": "2026-12-27T15:33:23.498Z"
 }
